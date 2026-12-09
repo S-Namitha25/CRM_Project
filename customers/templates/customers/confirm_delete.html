@@ -1,0 +1,19 @@
+
+{% extends 'customers/base.html' %}
+
+{% block content %}
+
+<h1>Delete Customer</h1>
+
+<p>Are you sure you want to delete this customer?</p>
+
+<h3>{{ customer.name }}</h3>
+
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+</form>
+
+<a href="/">Cancel</a>
+
+{% endblock %}

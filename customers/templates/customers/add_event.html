@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Event</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fa;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 600px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 8px;
+        }
+
+        h1 {
+            color: #202e50;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+.action-buttons a {
+    margin-right: 10px;
+}
+        button {
+            background: #3157a4;
+            color: white;
+            padding: 11px 20px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Add Calendar Event</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Event Title</label>
+        <input type="text" name="title" required>
+
+        <label>Select Customer</label>
+
+        <select name="customer">
+            <option value="">No Customer</option>
+
+            {% for customer in customers %}
+                <option value="{{ customer.id }}">
+                    {{ customer.name }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <label>Event Date</label>
+        <input type="date" name="event_date" required>
+
+        <label>Event Time</label>
+        <input type="time" name="event_time">
+
+        <label>Description</label>
+        <textarea name="description" rows="4"></textarea>
+
+        <button type="submit">Save Event</button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'view_events' %}">Back to Calendar</a>
+
+</div>
+
+</body>
+</html>

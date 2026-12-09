@@ -1,0 +1,324 @@
+
+{% extends 'customers/base.html' %}
+
+{% block content %}
+
+<style>
+    .dashboard-layout {
+        width: 100%;
+    }
+
+    .dashboard-main {
+        width: 100%;
+    }
+
+
+    .top-navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 20px;
+        margin-bottom: 25px;
+        background: transparent;
+    }
+
+    .top-navbar h2 {
+        color: #202e50;
+        margin: 0;
+    }
+
+    .nav-buttons {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .nav-buttons a,
+    .nav-buttons button {
+        background: #3157a4;
+        color: white;
+        padding: 9px 15px;
+        border: none;
+        border-radius: 5px;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    .summary-section {
+        margin: 20px 0;
+    }
+
+    .summary-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        margin: 15px 0;
+    }
+
+    .summary-card {
+        padding: 22px 15px;
+        border: 1px solid #d5dce8;
+        border-radius: 8px;
+        text-align: center;
+        background: white;
+    }
+
+    .summary-card h3 {
+        color: #394b70;
+        font-size: 16px;
+        margin: 0 0 12px;
+    }
+
+    .summary-card p {
+        font-size: 30px;
+        font-weight: bold;
+        color: #3157a4;
+        margin: 0;
+    }
+
+    .search-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .search-form input,
+    .search-form select {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    .search-form button {
+        padding: 10px 18px;
+        background: #3157a4;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .search-form a {
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+    }
+
+    .customer-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+    }
+
+    .customer-table th,
+    .customer-table td {
+        padding: 10px;
+        border: 1px solid #d5dce8;
+        text-align: left;
+    }
+
+    .customer-table th {
+        background: #3157a4;
+        color: white;
+    }
+
+    .customer-table tr:nth-child(even) {
+        background: rgba(49, 87, 164, 0.05);
+    }
+
+    .customer-table a {
+        color: #3157a4;
+        text-decoration: none;
+    }
+
+    .table-container {
+        width: 100%;
+    }
+
+    @media (max-width: 900px) {
+
+        .summary-cards {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+    }
+
+    @media (max-width: 600px) {
+
+        .top-navbar {
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .nav-buttons {
+            flex-wrap: wrap;
+        }
+
+        .search-form {
+            flex-direction: column;
+        }
+
+        .search-form input,
+        .search-form select {
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .summary-cards {
+            grid-template-columns: 1fr;
+        }
+
+        .customer-table {
+            min-width: 650px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+    }
+
+</style>
+
+
+
+<div class="top-navbar">
+
+    <h2></h2>
+
+    <div class="nav-buttons">
+
+        {% if user.is_authenticated %}
+
+            <span>Welcome, {{ user.username }}</span>
+
+            <form method="POST" action="{% url 'logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit">Logout</button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">Login</a>
+            <a href="{% url 'signup' %}">Sign Up</a>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+<div class="dashboard-layout">
+
+    <div class="dashboard-main">
+
+        <h1>Customer Management Dashboard</h1>
+
+        <p>Welcome to CRM!</p>
+
+        <hr>
+
+        <div class="summary-section">
+
+            <h2>CRM Summary</h2>
+
+            <div class="summary-cards">
+
+                <div class="summary-card">
+
+                    <h3>Total Customers</h3>
+
+                    <p>{{ total_customers }}</p>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <h3>Total Leads</h3>
+
+                    <p>{{ total_leads }}</p>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <h3>Calendar Events</h3>
+
+                    <p>{{ total_events }}</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <hr>
+
+        <h2>Customer List</h2>
+        <form method="GET" class="search-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search name, email or company..."
+                value="{{ search }}">
+
+            <select name="status">
+                <option value="">All Customers</option>
+                <option value="Active" {% if selected_status == "Active" %}selected{% endif %}>
+                    Active
+                </option>
+                <option value="Pending" {% if selected_status == "Pending" %}selected{% endif %}>
+                    Pending
+                </option>
+            </select>
+
+            <button type="submit">Search</button>
+
+            <a href="{% url 'dashboard' %}">Clear</a>
+
+        </form>
+
+        <div class="table-container">
+
+            <table class="customer-table">
+
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Company</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for customer in customers %}
+
+                <tr>
+                    <td>{{ customer.id }}</td>
+                    <td>{{ customer.name }}</td>
+                    <td>{{ customer.email }}</td>
+                    <td>{{ customer.phone }}</td>
+                    <td>{{ customer.company }}</td>
+                    <td>{{ customer.status }}</td>
+                    <td>
+                        <a href="{% url 'edit_customer' customer.id %}">Edit</a>
+                        <a href="{% url 'delete_customer' customer.id %}">Delete</a>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7">No customers added yet.</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

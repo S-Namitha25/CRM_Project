@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CRM</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+        }
+        /* SIDEB */
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #202e50;
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            margin-bottom: 30px;
+            color: white;
+        }
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            margin-bottom: 8px;
+            border-radius: 5px;
+        }
+
+        .sidebar a:hover {
+            background: #394b70;
+        }
+
+        /* MAIN */
+
+        .main {
+            margin-left: 220px;
+            padding: 30px;
+            width: calc(100% - 220px);
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* HEAD*/
+
+        h1 {
+            color: #202e50;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #394b70;
+            margin-top: 25px;
+        }
+
+        /* BUT */
+
+        button {
+            background: #3157a4;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #203e7c;
+        }
+
+        /* INPUTS */
+
+        input,
+        select,
+        textarea {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        /* TABLE */
+
+        table {
+            border-collapse: collapse;
+            background: white;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #202e50;
+            color: white;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f1f4fa;
+        }
+
+        a {
+            color: #3157a4;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .sidebar a {
+            color: white;
+        }
+
+        /* MOB */
+
+        @media (max-width: 600px) {
+
+            .sidebar {
+                width: 180px;
+            }
+
+            .main {
+                margin-left: 180px;
+                width: calc(100% - 180px);
+                padding: 15px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+    <!-- LEFT  -->
+
+    <div class="sidebar">
+
+        <h2>CRM</h2>
+
+        <a href="{% url 'dashboard' %}">
+            Dashboard
+        </a>
+
+        <a href="{% url 'add_customer' %}">
+            Add Customer
+        </a>
+
+        <a href="{% url 'view_leads' %}">
+            Leads Management
+        </a>
+
+        <a href="{% url 'view_events' %}">
+            Calendar Management
+        </a>
+
+    </div>
+
+
+    <div class="main">
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+</body>
+
+</html>

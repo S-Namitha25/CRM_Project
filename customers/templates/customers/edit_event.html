@@ -1,0 +1,165 @@
+```html
+{% extends 'customers/base.html' %}
+
+{% block content %}
+
+<style>
+.event-page {
+    width: 100%;
+    min-height: calc(100vh - 100px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    box-sizing: border-box;
+}
+
+.event-form {
+    width: 100%;
+    max-width: 850px;
+    padding: 35px;
+    box-sizing: border-box;
+    border-radius: 10px;
+}
+
+.event-form h1 {
+    text-align: center;
+    color: #202e50;
+    margin-bottom: 35px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+    width: 100%;
+}
+
+.form-group label {
+    font-weight: bold;
+    color: #202e50;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-size: 15px;
+    background: transparent;
+    color: inherit;
+}
+
+.form-group textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.form-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.form-buttons button,
+.form-buttons a {
+    width: 150px;
+    height: 45px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-buttons button {
+    background: #3157a4;
+    color: white;
+}
+
+.form-buttons a {
+    background: #6c757d;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .event-form {
+        padding: 15px;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .form-buttons button,
+    .form-buttons a {
+        width: 100%;
+    }
+}
+</style>
+
+<div class="event-page">
+
+    <form method="POST" class="event-form">
+        {% csrf_token %}
+
+        <h1>Edit Calendar Event</h1>
+
+        <div class="form-group">
+            <label>Event Title</label>
+            <input type="text" name="title"
+                   value="{{ event.title }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Select Customer</label>
+            <select name="customer">
+                <option value="">No Customer</option>
+
+                {% for customer in customers %}
+                <option value="{{ customer.id }}"
+                    {% if event.customer_id == customer.id %}selected{% endif %}>
+                    {{ customer.name }}
+                </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Event Date</label>
+            <input type="date" name="event_date"
+                   value="{{ event.event_date|date:'Y-m-d' }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Event Time</label>
+            <input type="time" name="event_time"
+                   value="{{ event.event_time|time:'H:i' }}">
+        </div>
+
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="description">{{ event.description }}</textarea>
+        </div>
+
+        <div class="form-buttons">
+            <button type="submit">Update Event</button>
+            <a href="{% url 'view_events' %}">Cancel</a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
+```

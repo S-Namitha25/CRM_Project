@@ -1,0 +1,44 @@
+
+{% extends 'customers/base.html' %}
+
+{% block content %}
+
+<h1>Edit Customer</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <p>
+        <label>Customer Name</label><br>
+        <input type="text" name="name" value="{{ customer.name }}" required>
+    </p>
+
+    <p>
+        <label>Email</label><br>
+        <input type="email" name="email" value="{{ customer.email }}" required>
+    </p>
+
+    <p>
+        <label>Phone Number</label><br>
+        <input type="text" name="phone" value="{{ customer.phone }}" required>
+    </p>
+
+    <p>
+        <label>Company Name</label><br>
+        <input type="text" name="company" value="{{ customer.company }}" required>
+    </p>
+
+    <p>
+        <label>Status</label><br>
+        <select name="status">
+            <option value="Active" {% if customer.status == "Active" %}selected{% endif %}>Active</option>
+            <option value="Pending" {% if customer.status == "Pending" %}selected{% endif %}>Pending</option>
+            <option value="Inactive" {% if customer.status == "Inactive" %}selected{% endif %}>Inactive</option>
+        </select>
+    </p>
+
+    <button type="submit">Update Customer</button>
+
+</form>
+
+{% endblock %}
